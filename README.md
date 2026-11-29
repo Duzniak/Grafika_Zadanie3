@@ -2,22 +2,49 @@ Zadanie 3 – Grafika.
 Temat: Rozpoznawanie typu pojazdu: samochód osobowy, dostawczy, autobus, ciężarowy
 Autor: Jan Duźniak
 
-## Opis
+## Opis projektu
+Projekt realizuje detekcję i rozpoznawanie typów pojazdów na zdjęciach z wykorzystaniem sieci neuronowej YOLOv8 oraz biblioteki OpenCV.
+Model wykrywa pojazdy, zaznacza je prostokątnymi ramkami i przypisuje odpowiednie kategorie.
 
-- **Model:** YOLOv8n (Ultralytics), fine-tuning wag `yolov8n.pt` (COCO) na własnym zbiorze, 50 epok, `imgsz=640`, `batch=16`.
-- **Dane:** [Roboflow – vehicle_detection](https://universe.roboflow.com/yolov8-cuq0c/vehicle_detection-sm2md) (CC BY 4.0), 720 zdjęć (train 502 / valid 145 / test 73). Oryginalne 17 klas scalono do 4 (np. Van → dostawczy, Truck → ciężarowy, SUV/Sedan → osobowy); poligony zamieniono na ramki.
-- **Preprocessing (OpenCV):** rozmycie Gaussa 3×3 (odszumianie) → CLAHE na kanale L (kontrast) → unsharp mask (doostrzenie). Stosowany do train, valid, test i nowych zdjęć.
+## Zbiór danych
+W projekcie wykorzystano zbiór [Vehicle Detection – Roboflow Universe, wersja 6](https://universe.roboflow.com/yolov8-cuq0c/vehicle_detection-sm2md/dataset/6), udostępniony na licencji **CC BY 4.0**.
 
-## Wyniki (zbiór testowy)
+Zbiór zawiera 720 zdjęć:
+
+| Podzbiór | Liczba zdjęć |
+|---|---:|
+| Treningowy (`train`) | 502 |
+| Walidacyjny (`valid`) | 145 |
+| Testowy (`test`) | 73 |
+| **Łącznie** | **720** |
+
+### Mapowanie klas
+
+Oryginalne klasy zostały połączone w cztery kategorie:
+
+- **Samochód osobowy:** Coupe, Crossover-car, Hatchback, SUV, Sedan-Car, car_w_trailer, minivan.
+- **Dostawczy:** Van, Van-with-trailer.
+- **Autobus:** bus.
+- **Ciężarowy:** Truck, Utility_truck, liquid_truck, pick_w_trailer, pickup.
+
+Klasy Motorcycle i RV zostały pominięte.
+
+## Preprocessing obrazów
+
+Do poprawy jakości zdjęć wykorzystano OpenCV:
+
+1. GaussianBlur 3×3 – redukcja zakłóceń.
+2. CLAHE – poprawa lokalnego kontrastu w przestrzeni LAB.
+3. Unsharp Mask – wyostrzanie obrazu.
 
 ### Wyniki dla poszczególnych klas (mAP50-95)
 
 | Klasa pojazdu | mAP50-95 |
 |---|---:|
-| Samochód osobowy | 0.806 |
-| Samochód dostawczy | 0.620 |
-| Autobus | 0.702 |
-| Samochód ciężarowy | 0.767 |
+| Samochód osobowy | 0.807 |
+| Samochód dostawczy | 0.648 |
+| Autobus | 0.757 |
+| Samochód ciężarowy | 0.792 |
 
 Najlepsze wyniki model uzyskał dla samochodów osobowych.
 Największe trudności wystąpiły przy rozpoznawaniu pojazdów dostawczych.
