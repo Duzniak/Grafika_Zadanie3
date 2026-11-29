@@ -1,5 +1,7 @@
-Zadanie 3 – Grafika.
+## Zadanie 3 – Grafika.
+
 Temat: Rozpoznawanie typu pojazdu: samochód osobowy, dostawczy, autobus, ciężarowy
+
 Autor: Jan Duźniak
 
 ## Opis projektu
